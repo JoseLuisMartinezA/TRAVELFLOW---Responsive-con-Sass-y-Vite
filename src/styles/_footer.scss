@@ -1,0 +1,14 @@
+@use "globals" as *;
+@use "sass:color";
+
+footer {
+    background-color: color.adjust($primary-color, $lightness: -10%);
+    color: $white;
+    padding: $base-spacing * 2 0;
+    text-align: center;
+    margin-top: auto; // Push to bottom if using flex column on body
+
+    p {
+        margin: 0;
+    }
+}

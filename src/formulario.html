@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contacto - Práctica 3.1</title>
+    <!-- Material Icons for search and user icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">TRAVELFLOW</div>
+            <button class="menu-toggle" aria-label="Abrir menú">
+                <span class="material-icons">menu</span>
+            </button>
+            <div class="contact-info" id="mobile-menu">
+                <span class="phone"><span class="material-icons">call</span> +34 925 836 561</span>
+                <a href="login.html" style="text-decoration: none; color: inherit;"><span class="account">Mi cuenta
+                        <span class="material-icons">account_circle</span></span></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="form-section">
+            <h2>Formulario de Contacto</h2>
+            <form action="#" method="POST">
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" name="nombre" required />
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required />
+
+                <label for="mensaje">Mensaje:</label>
+                <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+
+                <button type="submit">Enviar</button>
+            </form>
+        </section>
+    </main>
+
+    <script type="module" src="/main.js"></script>
+</body>
+
+</html>

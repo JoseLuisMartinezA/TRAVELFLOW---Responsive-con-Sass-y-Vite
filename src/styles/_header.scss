@@ -1,0 +1,91 @@
+@use "globals" as *;
+
+header {
+    background-color: transparent;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100; // High z-index for menu
+    padding: $base-spacing 0;
+
+    .container {
+        @include flex-center;
+        justify-content: space-between;
+        position: relative;
+    }
+
+    .logo {
+        font-family: 'Inter', sans-serif;
+        font-weight: 900;
+        font-size: 1.5rem;
+        color: $colores-negro;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        z-index: 101; // Above menu overlay
+    }
+
+    .menu-toggle {
+        display: none; // Hidden by default
+        background: none;
+        border: none;
+        color: $colores-negro;
+        cursor: pointer;
+        z-index: 101; // Above menu overlay
+
+        .material-icons {
+            font-size: 2rem;
+        }
+    }
+
+    .contact-info {
+        display: flex;
+        gap: $base-spacing * 2;
+        font-size: 0.9rem;
+        color: $white; // Changed to white as requested
+        font-weight: 500;
+
+        span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+
+            .material-icons {
+                font-size: 1.2rem;
+                color: $white; // Icon color white
+            }
+        }
+    }
+
+    // Mobile styles
+    @include respond-to("small") {
+        .menu-toggle {
+            display: block; // Show hamburger
+        }
+
+        .contact-info {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: rgba($colores-azul, 0.95); // Dropdown background
+            flex-direction: column;
+            padding: 1rem;
+            border-radius: 0 0 $radio-de-esquina $radio-de-esquina;
+            gap: 1rem;
+            min-width: 200px;
+
+            // Hidden state
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+
+            &.active {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+        }
+    }
+}

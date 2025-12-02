@@ -1,0 +1,70 @@
+@use "globals" as *;
+
+.popular-rooms {
+    padding: 3rem $base-spacing;
+
+    h2 {
+        font-family: $fuente-parrafo; // Looks like sans-serif in screenshot
+        font-size: $header3;
+        font-weight: bold;
+        margin-bottom: 2rem;
+        color: $colores-negro;
+    }
+
+    .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+
+        @include respond-to("medium") {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @include respond-to("small") {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .card {
+        background-color: $white;
+        border-radius: $radio-de-esquina;
+        overflow: hidden;
+        // box-shadow: 0 4px 6px rgba(0,0,0,0.1); // Optional, not clear in design but good practice
+
+        .card-image {
+            height: 200px;
+            width: 100%;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: $radio-de-esquina;
+            }
+        }
+
+        .card-content {
+            padding: 1rem 0;
+
+            h3 {
+                font-size: 1rem;
+                color: $colores-azul;
+                margin: 0 0 0.5rem 0;
+                font-weight: bold;
+            }
+
+            .dates {
+                font-size: $parrafo2;
+                color: $colores-gris;
+                margin: 0 0 0.2rem 0;
+            }
+
+            .price {
+                font-size: $parrafo2;
+                color: $colores-gris;
+                font-weight: bold;
+                margin: 0;
+            }
+        }
+    }
+}

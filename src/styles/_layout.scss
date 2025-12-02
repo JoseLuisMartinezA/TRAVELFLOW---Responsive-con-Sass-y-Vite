@@ -1,0 +1,38 @@
+@use "globals" as *;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap');
+
+html {
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+}
+
+body {
+    font-family: $fuente-parrafo;
+    line-height: 1.6;
+    background-color: $neutral-color;
+    color: $text-color;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 $base-spacing;
+
+    @include respond-to("medium") {
+        padding: 0 $base-spacing * 2;
+    }
+}
+
+main {
+    // padding: $base-spacing * 2 0; // Removed padding to allow hero to touch top
+}

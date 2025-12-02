@@ -1,0 +1,161 @@
+@use "globals" as *;
+@use "sass:color";
+
+.hero {
+    background-image: url('../assets/Background.jpg');
+    background-size: cover;
+    background-position: center;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-top: 80px;
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.3) 100%);
+    }
+
+    .container {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+    }
+
+    h1 {
+        font-family: $fuente-encabezado;
+        font-size: $header1;
+        color: $white;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        margin-bottom: 3rem;
+        max-width: 800px;
+        line-height: 1.1;
+    }
+
+    @include respond-to("medium") {
+        h1 {
+            font-size: 4rem;
+        }
+    }
+
+    @include respond-to("small") {
+        h1 {
+            font-size: 2.5rem;
+        }
+    }
+}
+
+.search-box {
+    background-color: transparent;
+
+    .tabs {
+        display: flex;
+
+        button {
+            background-color: $colores-gris;
+            color: $white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: $radio-de-esquina $radio-de-esquina 0 0;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: $fuente-parrafo;
+
+            &.active {
+                background-color: $colores-gris;
+            }
+        }
+    }
+
+    .search-form {
+        background-color: $colores-gris; // Dark grey background
+        padding: 1.5rem;
+        border-radius: 0 $radio-de-esquina $radio-de-esquina $radio-de-esquina;
+
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+
+        .form-group {
+            background-color: $white;
+            padding: 0.75rem 1rem;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 70px;
+            position: relative;
+
+            label {
+                display: block;
+                font-size: 0.7rem;
+                font-weight: bold;
+                color: $colores-gris;
+                margin-bottom: 0.2rem;
+                text-transform: uppercase;
+            }
+
+            .input-wrapper {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+
+                input {
+                    border: none;
+                    outline: none;
+                    width: 100%;
+                    font-size: 0.9rem;
+                    color: $colores-gris;
+                    font-family: $fuente-parrafo;
+
+                    &::placeholder {
+                        color: color.adjust($colores-gris, $lightness: 20%);
+                    }
+                }
+
+                .material-icons {
+                    color: $colores-azul;
+                    font-size: 1.5rem;
+                    padding-left: 0.5rem;
+                    border-left: 1px solid #ddd;
+                    margin-left: 0.5rem;
+                }
+            }
+        }
+
+        .search-btn {
+            background-color: $colores-azul;
+            color: $white;
+            border: none;
+            width: 100%;
+            height: 100%;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-family: $fuente-parrafo;
+            font-size: 1rem;
+
+            &:hover {
+                background-color: color.adjust($colores-azul, $lightness: -10%);
+            }
+        }
+    }
+
+    @include respond-to("medium") {
+        .search-form {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @include respond-to("small") {
+        .search-form {
+            grid-template-columns: 1fr;
+        }
+    }
+}

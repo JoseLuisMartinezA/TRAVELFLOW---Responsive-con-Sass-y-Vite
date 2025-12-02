@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar sesión - Travelflow</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!-- FontAwesome for social icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="logo"><a href="index.html" style="text-decoration: none; color: inherit;">TRAVELFLOW</a></div>
+            <button class="menu-toggle" aria-label="Abrir menú">
+                <span class="material-icons">menu</span>
+            </button>
+            <div class="contact-info" id="mobile-menu">
+                <span class="phone"><span class="material-icons">call</span> +34 925 836 561</span>
+                <span class="account">Mi cuenta <span class="material-icons">account_circle</span></span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="login-section">
+            <h2>Inicia sesión o regístrate</h2>
+
+            <form action="#" method="POST" class="login-form">
+                <div class="input-group">
+                    <input type="text" value="España (+34)" readonly class="country-code">
+                </div>
+                <div class="input-group">
+                    <input type="tel" placeholder="NUMERO DE TELÉFONO" required class="phone-input">
+                </div>
+
+                <p class="disclaimer">
+                    Te llamaremos o enviaremos un SMS para confirmar tu número. Se aplican las tarifas estándar de
+                    mensajes y datos. <br>
+                    <a href="#">Política de Privacidad</a>
+                </p>
+
+                <button type="submit" class="continue-btn">CONTINÚA</button>
+            </form>
+
+            <div class="divider">
+                <span>o</span>
+            </div>
+
+            <div class="social-login">
+                <button class="social-btn google">
+                    <i class="fab fa-google"></i> Continúa con Google
+                </button>
+                <button class="social-btn apple">
+                    <i class="fab fa-apple"></i> Continúa con Apple
+                </button>
+                <button class="social-btn email">
+                    <i class="far fa-envelope"></i> Continúa con el correo electrónico
+                </button>
+                <button class="social-btn facebook">
+                    <i class="fab fa-facebook-f"></i> Continúa con Facebook
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="/main.js"></script>
+</body>
+
+</html>
